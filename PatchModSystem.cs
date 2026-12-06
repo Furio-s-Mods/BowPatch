@@ -115,6 +115,12 @@ public class PatchModSystem : ModSystem
             return true;
         }
 
+        // Ignore CO
+        if (CombatOverhaulHelper.IsCombatOverhaul(assembly))
+        {
+            return true;
+        }
+
         // Returns AssemblyName[] array and checks if any entry matches VintagestoryAPI
         bool referencesVsApi = Array.Exists(
             assembly.GetReferencedAssemblies(), 
@@ -131,6 +137,13 @@ public class PatchModSystem : ModSystem
         {
             if (__instance.DialogType == EnumDialogType.HUD)
             {
+                // Prevent base GuiDialog.OnRenderGUI patch from hiding CO's HudElements
+                if (CombatOverhaulHelper.IsCombatOverhaul(__instance.GetType().Assembly))
+                {
+                    return true;
+                }
+
+                // LogHiddenType(__instance, "HUD");
                 return !BowAimTracker.IsPlayerAiming(ClientAPI);
             }
         }
@@ -138,13 +151,18 @@ public class PatchModSystem : ModSystem
         return true;
     }
 
-    private static bool UniversalRendererPrefix(EnumRenderStage stage)
+    private static bool UniversalRendererPrefix(IRenderer __instance, EnumRenderStage stage)
     {
         try
         {
             if (stage == EnumRenderStage.Ortho || stage == EnumRenderStage.AfterFinalComposition)
             {
-                return !BowAimTracker.IsPlayerAiming(ClientAPI);
+                if (CombatOverhaulHelper.IsCombatOverhaul(__instance.GetType().Assembly)) return true;
+                if (BowAimTracker.IsPlayerAiming(ClientAPI))
+                {
+                    // LogHiddenType(__instance, "Renderer");
+                    return false;
+                }
             }
         }
         catch { /* Fail-safe to avoid breaking game rendering */ }
@@ -165,4 +183,17 @@ public class PatchModSystem : ModSystem
         
         base.Dispose();
     }
+
+    // private static readonly HashSet<string> LoggedHiddenTypes = new();
+
+    // private static void LogHiddenType(object instance, string source)
+    // {
+    //     if (ClientAPI == null) return;
+    //     Type t = instance.GetType();
+    //     string key = $"{source}: {t.FullName} [{t.Assembly.GetName().Name}]";
+    //     if (LoggedHiddenTypes.Add(key))
+    //     {
+    //         ClientAPI.Logger.Notification($"[bowpatch] Hidden -> {key}");
+    //     }
+    // }
 }

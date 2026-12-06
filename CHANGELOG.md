@@ -1,3 +1,7 @@
+## 2.1.0
+FIX:
+- Combat Overhaul crosshair not showing
+
 ## 2.0.0
 NEW:
 - Compatibility: Hooks into third-party `GuiDialog` windows and `IRenderer` HUD overlays across installed mods.

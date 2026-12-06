@@ -95,6 +95,20 @@ public static class CombatOverhaulHelper
         _initialized = false;
         IsCombatOverhaulLoaded = false;
     }
+
+    public static bool IsCombatOverhaul(Assembly assembly)
+    {
+        string asmName = assembly.GetName().Name ?? string.Empty;
+        return asmName.Contains("CombatOverhaul", StringComparison.OrdinalIgnoreCase)
+            || asmName.Contains("Overhaullib", StringComparison.OrdinalIgnoreCase);
+    }
+
+    public static bool IsCombatOverhaul(object instance)
+    {
+        return instance is Assembly asm 
+            ? IsCombatOverhaul(asm) 
+            : IsCombatOverhaul(instance.GetType().Assembly);
+    }
 }
 
 
