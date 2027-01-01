@@ -88,8 +88,15 @@ jobs:
 
           FINAL_VS_VER="${DETECTED_VS:-$VS_VERSION}"
 
+          # Automatically select 'unstable' if version contains a pre-release tag (-rc, -pre, -dev)
+          if [[ "$FINAL_VS_VER" == *"-"* ]]; then
+            CHANNEL="unstable"
+          else
+            CHANNEL="stable"
+          fi
+
           # Replace version string inside template regardless of initial bash expansion
-          DOWNLOAD_URL="${VS_DOWNLOAD_URL_TEMPLATE//${VS_VERSION}/${FINAL_VS_VER}}"
+          DOWNLOAD_URL="https://cdn.vintagestory.at/gamefiles/${CHANNEL}/vs_server_linux-x64_${FINAL_VS_VER}.tar.gz"
 
           echo "vs_version=${FINAL_VS_VER}" >> "$GITHUB_OUTPUT"
           echo "download_url=${DOWNLOAD_URL}" >> "$GITHUB_OUTPUT"

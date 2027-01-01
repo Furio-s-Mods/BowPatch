@@ -1,3 +1,7 @@
+## 2.2.0
+UPDATE:
+- 1.23.0-rc.1 compatibility
+
 ## 2.1.0
 FIX:
 - Combat Overhaul crosshair not showing

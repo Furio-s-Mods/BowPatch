@@ -4,9 +4,9 @@
   "modid": "bowpatch",
   "name": "Bow Patch",
   "authors": ["Furio"],
-  "description": "Hides offhand item, and any GUI while aiming. Compatible with Combat Overhaul Fork",
-  "version": "2.1.0",
+  "description": "Hides offhand item, and any GUI while aiming. Compatible with Combat Overhaul.",
+  "version": "2.2.0",
     "dependencies": {
-    "game": "1.22.0"
+    "game": "1.23.0-rc.1"
   }
 }
